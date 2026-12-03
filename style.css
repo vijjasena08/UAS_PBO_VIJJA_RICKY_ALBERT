@@ -1,0 +1,158 @@
+/* ===== Rumah Sejoli - Style ===== */
+.root {
+    -fx-font-size: 13px;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    -fx-background-color: #3b2a20;
+}
+
+.sidebar-title {
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-subtitle {
+    -fx-text-fill: #d9b99b;
+}
+
+.sidebar-user {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.sidebar-button {
+    -fx-alignment: center-left;
+    -fx-background-color: #f6efe8;
+    -fx-background-radius: 3;
+    -fx-padding: 7 12 7 12;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #ead8c6;
+}
+
+/* ===== Tombol di dalam tab ===== */
+.tab-pane .button {
+    -fx-background-color: #c8742f;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-padding: 7 18 7 18;
+    -fx-cursor: hand;
+}
+
+.tab-pane .button:hover {
+    -fx-background-color: #a95f22;
+}
+
+.tab-pane .btn-secondary {
+    -fx-background-color: #ece6e0;
+    -fx-text-fill: #3b2a20;
+}
+
+.tab-pane .btn-secondary:hover {
+    -fx-background-color: #ddd3c9;
+}
+
+.tab-pane .btn-bayar,
+.tab-pane .btn-bayar-kecil {
+    -fx-background-color: #2e8b57;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .btn-bayar {
+    -fx-font-size: 16px;
+    -fx-pref-height: 48px;
+}
+
+.tab-pane .btn-bayar:hover,
+.tab-pane .btn-bayar-kecil:hover {
+    -fx-background-color: #23704a;
+}
+
+/* Spinner & ComboBox arrow tidak ikut gaya tombol */
+.tab-pane .spinner .increment-arrow-button,
+.tab-pane .spinner .decrement-arrow-button {
+    -fx-background-color: #ece6e0;
+    -fx-padding: 4 6 4 6;
+}
+
+/* ===== Panel ringkasan pesanan ===== */
+.panel-ringkasan {
+    -fx-background-color: #fbf7f3;
+    -fx-border-color: #e6dbd0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.grand-total {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3b2a20;
+}
+
+.kembalian {
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.status-label {
+    -fx-text-fill: #666;
+}
+
+.hint-label {
+    -fx-text-fill: #777;
+    -fx-font-size: 12px;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+}
+
+.kolom-angka {
+    -fx-alignment: center-right;
+}
+
+/* ===== Login ===== */
+.login-root {
+    -fx-background-color: white;
+}
+
+.login-brand {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #c8742f;
+}
+
+.login-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.login-field {
+    -fx-pref-height: 36px;
+}
+
+.btn-signin {
+    -fx-background-color: #c8742f;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-pref-height: 44px;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.btn-signin:hover {
+    -fx-background-color: #a95f22;
+}
+
+.error-label {
+    -fx-text-fill: #d0021b;
+}

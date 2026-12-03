@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Struk {{NO_STRUK}}</title>
+<style>
+    body { background: #e9e9e9; margin: 0; padding: 24px 0; font-family: "Courier New", Consolas, monospace; color: #111; }
+    .struk { width: 330px; margin: auto; background: #fff; padding: 22px 20px; font-size: 13px; line-height: 1.45;
+             box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .tengah { text-align: center; }
+    .judul { font-size: 18px; font-weight: bold; letter-spacing: 2px; }
+    .garis { border-top: 1px dashed #333; margin: 8px 0; }
+    .info td { padding: 0; vertical-align: top; font-size: 13px; }
+    .info td:first-child { width: 72px; }
+    .baris { display: flex; justify-content: space-between; }
+    .item { margin-bottom: 4px; }
+    .total { font-weight: bold; font-size: 14px; }
+    .ringkasan .baris span:first-child { padding-left: 90px; }
+    @media print { body { background: #fff; padding: 0; } .struk { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="struk">
+    <div class="tengah judul">RUMAH SEJOLI</div>
+    <div class="tengah">{{NAMA_TOKO}}</div>
+    <div class="garis"></div>
+
+    <table class="info">
+        <tr><td>No</td><td>: {{NO_STRUK}}</td></tr>
+        <tr><td>Sales No</td><td>: {{SALES_NO}}</td></tr>
+        <tr><td>Date</td><td>: {{TANGGAL}}</td></tr>
+        <tr><td>Info</td><td>: {{PELANGGAN}}</td></tr>
+        <tr><td>Table</td><td>: {{MEJA}}</td></tr>
+        <tr><td>Purpose</td><td>: {{TIPE}}</td></tr>
+        <tr><td>Cashier</td><td>: {{KASIR}}</td></tr>
+    </table>
+    <div class="garis"></div>
+
+{{ITEMS}}
+    <div class="garis"></div>
+
+    <div>{{JUMLAH_ITEM}} items</div>
+    <div class="ringkasan">
+        <div class="baris"><span>Subtotal</span><span>{{SUBTOTAL}}</span></div>
+        <div class="baris"><span>Service Charge</span><span>{{SERVICE}}</span></div>
+        <div class="baris"><span>PB1</span><span>{{PB1}}</span></div>
+    </div>
+    <div class="garis"></div>
+    <div class="ringkasan">
+        <div class="baris total"><span>Grand Total</span><span>{{GRAND_TOTAL}}</span></div>
+        <div class="baris"><span>{{METODE}}</span><span>{{BAYAR}}</span></div>
+        {{KEMBALIAN}}
+    </div>
+    <div class="garis"></div>
+    <div class="tengah">#dirumahsejoli</div>
+</div>
+</body>
+</html>

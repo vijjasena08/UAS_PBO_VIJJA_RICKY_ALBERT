@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Riwayat Pesanan -->
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.RiwayatPesananController">
+    <padding>
+        <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
+    </padding>
+    <children>
+        <HBox spacing="10.0">
+            <children>
+                <TextField fx:id="cariField" prefWidth="300.0" promptText="Cari no struk / pelanggan / kasir" />
+                <Button onAction="#handleRefresh" styleClass="btn-secondary" text="Refresh" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleDelete" text="Delete" />
+                <Button onAction="#handleCetakUlang" styleClass="btn-bayar-kecil" text="Cetak Ulang Struk" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="pesananTable" VBox.vgrow="ALWAYS">
+            <placeholder><Label text="Belum ada pesanan." /></placeholder>
+            <columns>
+                <TableColumn prefWidth="150.0" text="No Struk">
+                    <cellValueFactory><PropertyValueFactory property="noStruk" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="135.0" text="Tanggal">
+                    <cellValueFactory><PropertyValueFactory property="tanggalText" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="130.0" text="Pelanggan">
+                    <cellValueFactory><PropertyValueFactory property="namaPelanggan" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="85.0" text="Tipe">
+                    <cellValueFactory><PropertyValueFactory property="tipePesanan" /></cellValueFactory>
+                </TableColumn>
+                <!-- kolom berisi OBJECT Kasir, yang tampil hasil toString() -->
+                <TableColumn prefWidth="110.0" text="Kasir">
+                    <cellValueFactory><PropertyValueFactory property="kasir" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="110.0" text="Pembayaran">
+                    <cellValueFactory><PropertyValueFactory property="metodeBayar" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="100.0" styleClass="kolom-angka" text="Grand Total">
+                    <cellValueFactory><PropertyValueFactory property="grandTotalText" /></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+
+        <Label styleClass="section-title" text="Detail Item" />
+        <TableView fx:id="detailTable" prefHeight="170.0">
+            <placeholder><Label text="Pilih pesanan untuk melihat itemnya." /></placeholder>
+            <columns>
+                <TableColumn prefWidth="230.0" text="Menu">
+                    <cellValueFactory><PropertyValueFactory property="nama" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="90.0" text="Kategori">
+                    <cellValueFactory><PropertyValueFactory property="kategori" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="110.0" text="Keterangan">
+                    <cellValueFactory><PropertyValueFactory property="keterangan" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="50.0" styleClass="kolom-angka" text="Qty">
+                    <cellValueFactory><PropertyValueFactory property="jumlah" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="90.0" styleClass="kolom-angka" text="Harga">
+                    <cellValueFactory><PropertyValueFactory property="hargaText" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="100.0" styleClass="kolom-angka" text="Total">
+                    <cellValueFactory><PropertyValueFactory property="totalText" /></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+        <Label fx:id="lblRingkasan" />
+        <Label fx:id="lblStatus" styleClass="status-label" />
+    </children>
+</VBox>

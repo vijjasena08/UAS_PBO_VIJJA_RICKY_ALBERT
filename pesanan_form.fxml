@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Buat Pesanan (kasir) : pelanggan + item + ringkasan + pembayaran -->
+<HBox spacing="18.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.PesananController">
+    <padding>
+        <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
+    </padding>
+    <children>
+        <!-- ===== KIRI: pelanggan + item ===== -->
+        <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+            <children>
+                <Label styleClass="section-title" text="Data Pelanggan" />
+                <GridPane hgap="10.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="95.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Nama:" GridPane.rowIndex="0" />
+                        <TextField fx:id="namaPelangganField" promptText="nama pelanggan"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Tipe Pesanan:" GridPane.rowIndex="1" />
+                        <HBox spacing="16.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <fx:define>
+                                <ToggleGroup fx:id="tipeGroup" />
+                            </fx:define>
+                            <children>
+                                <RadioButton fx:id="dineInRadio" selected="true" text="DINE IN" toggleGroup="$tipeGroup" />
+                                <RadioButton fx:id="takeAwayRadio" text="TAKE AWAY" toggleGroup="$tipeGroup" />
+                            </children>
+                        </HBox>
+
+                        <Label text="No Meja:" GridPane.rowIndex="2" />
+                        <TextField fx:id="noMejaField" maxWidth="100.0" promptText="misal 12"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+
+                <Separator />
+                <Label styleClass="section-title" text="Tambah Item" />
+                <HBox spacing="10.0">
+                    <children>
+                        <ComboBox fx:id="menuComboBox" maxWidth="Infinity" promptText="Pilih menu" HBox.hgrow="ALWAYS" />
+                        <Spinner fx:id="jumlahSpinner" prefWidth="80.0" />
+                        <Button minWidth="-Infinity" onAction="#handleTambahItem" text="Tambah" />
+                    </children>
+                </HBox>
+
+                <TableView fx:id="keranjangTable" VBox.vgrow="ALWAYS">
+                    <placeholder><Label text="Belum ada item. Pilih menu lalu klik Tambah." /></placeholder>
+                    <columns>
+                        <TableColumn prefWidth="220.0" text="Menu">
+                            <cellValueFactory><PropertyValueFactory property="nama" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="80.0" text="Kategori">
+                            <cellValueFactory><PropertyValueFactory property="kategori" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="50.0" styleClass="kolom-angka" text="Qty">
+                            <cellValueFactory><PropertyValueFactory property="jumlah" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="85.0" styleClass="kolom-angka" text="Harga">
+                            <cellValueFactory><PropertyValueFactory property="hargaText" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn prefWidth="95.0" styleClass="kolom-angka" text="Total">
+                            <cellValueFactory><PropertyValueFactory property="totalText" /></cellValueFactory>
+                        </TableColumn>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="10.0">
+                    <children>
+                        <Button onAction="#handleHapusItem" styleClass="btn-secondary" text="Hapus Item" />
+                        <Button onAction="#handleBatal" styleClass="btn-secondary" text="Batalkan Pesanan" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblStatus" styleClass="status-label" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- ===== KANAN: ringkasan + pembayaran ===== -->
+        <VBox minWidth="320.0" prefWidth="320.0" spacing="12.0" styleClass="panel-ringkasan">
+            <padding>
+                <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+            </padding>
+            <children>
+                <Label styleClass="section-title" text="Ringkasan" />
+                <GridPane hgap="10.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints halignment="RIGHT" />
+                    </columnConstraints>
+                    <children>
+                        <Label fx:id="lblJumlahItem" text="0 items" GridPane.rowIndex="0" />
+                        <Label text="Subtotal" GridPane.rowIndex="1" />
+                        <Label fx:id="lblSubtotal" text="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Service Charge (5%)" GridPane.rowIndex="2" />
+                        <Label fx:id="lblService" text="0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="PB1 (10%)" GridPane.rowIndex="3" />
+                        <Label fx:id="lblPb1" text="0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    </children>
+                </GridPane>
+                <Separator />
+                <Label text="Grand Total" />
+                <Label fx:id="lblGrandTotal" styleClass="grand-total" text="Rp 0" />
+                <Separator />
+
+                <Label styleClass="section-title" text="Pembayaran" />
+                <GridPane hgap="10.0" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="95.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Metode:" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="metodeComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Uang Dibayar:" GridPane.rowIndex="1" />
+                        <TextField fx:id="uangField" promptText="khusus TUNAI" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Kembalian:" GridPane.rowIndex="2" />
+                        <Label fx:id="lblKembalian" styleClass="kembalian" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+
+                <Region VBox.vgrow="ALWAYS" />
+                <Button maxWidth="Infinity" onAction="#handleBayar" styleClass="btn-bayar" text="Bayar &amp; Cetak Struk" />
+            </children>
+        </VBox>
+    </children>
+</HBox>

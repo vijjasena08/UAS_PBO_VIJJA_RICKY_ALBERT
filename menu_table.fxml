@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Kelola Menu (Makanan / Minuman) -->
+<VBox spacing="14.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.controller.MenuTableController">
+    <padding>
+        <Insets bottom="14.0" left="16.0" right="16.0" top="14.0" />
+    </padding>
+    <children>
+        <GridPane hgap="10.0" maxWidth="480.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="90.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+                <Label text="Kategori:" GridPane.rowIndex="0" />
+                <HBox spacing="16.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <fx:define>
+                        <ToggleGroup fx:id="kategoriGroup" />
+                    </fx:define>
+                    <children>
+                        <RadioButton fx:id="makananRadio" selected="true" text="Makanan" toggleGroup="$kategoriGroup" />
+                        <RadioButton fx:id="minumanRadio" text="Minuman" toggleGroup="$kategoriGroup" />
+                    </children>
+                </HBox>
+
+                <Label text="Nama Menu:" GridPane.rowIndex="1" />
+                <TextField fx:id="namaField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Harga:" GridPane.rowIndex="2" />
+                <TextField fx:id="hargaField" promptText="misal 42000" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <!-- khusus Makanan -->
+                <Label fx:id="jenisLabel" text="Jenis:" GridPane.rowIndex="3" />
+                <TextField fx:id="jenisField" promptText="Nasi / Mie / ..." GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <!-- khusus Minuman -->
+                <Label fx:id="suhuLabel" text="Suhu:" GridPane.rowIndex="4" />
+                <ComboBox fx:id="suhuComboBox" prefWidth="140.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            </children>
+        </GridPane>
+
+        <HBox spacing="10.0">
+            <children>
+                <Button onAction="#handleSubmit" text="Submit" />
+                <Button onAction="#handleUpdate" text="Update" />
+                <Button onAction="#handleDelete" text="Delete" />
+                <Button onAction="#clearForm" styleClass="btn-secondary" text="Clear" />
+            </children>
+        </HBox>
+
+        <Label fx:id="lblStatus" styleClass="status-label" />
+
+        <TableView fx:id="menuTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn prefWidth="260.0" text="Nama Menu">
+                    <cellValueFactory><PropertyValueFactory property="nama" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="100.0" text="Kategori">
+                    <cellValueFactory><PropertyValueFactory property="kategori" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="120.0" text="Keterangan">
+                    <cellValueFactory><PropertyValueFactory property="keterangan" /></cellValueFactory>
+                </TableColumn>
+                <TableColumn prefWidth="110.0" styleClass="kolom-angka" text="Harga">
+                    <cellValueFactory><PropertyValueFactory property="hargaText" /></cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </children>
+</VBox>

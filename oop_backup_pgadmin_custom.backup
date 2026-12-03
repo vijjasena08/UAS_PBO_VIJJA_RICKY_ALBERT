@@ -1,0 +1,189 @@
+PGDMP~oop18.618.6,�00ENCODINGENCODINGSET client_encoding = 'UTF8';
+false�00
+STDSTRINGS
+STDSTRINGS(SET standard_conforming_strings = 'on';
+false�00
+SEARCHPATH
+SEARCHPATH8SELECT pg_catalog.set_config('search_path', '', false);
+false�126216576oopDATABASE~CREATE DATABASE oop WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'English_United States.1252';
+DROP DATABASE oop;
+Rickyfalse�125916578kasirTABLE�CREATE TABLE public.kasir (
+    id integer NOT NULL,
+    nama character varying(50) NOT NULL,
+    username character varying(50) NOT NULL,
+    password character varying(64) NOT NULL
+);
+DROP TABLE public.kasir;
+publicheaprRickyfalse�125916577kasir_id_seqSEQUENCE�ALTER TABLE public.kasir ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.kasir_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+publicRickyfalse220�125916600makananTABLEkCREATE TABLE public.makanan (
+    makanan_id integer NOT NULL,
+    jenis character varying(30) NOT NULL
+);
+DROP TABLE public.makanan;
+publicheaprRickyfalse�125916590menuTABLE�CREATE TABLE public.menu (
+    id integer NOT NULL,
+    nama character varying(50) NOT NULL,
+    harga numeric(12,0) NOT NULL,
+    kategori character varying(10) NOT NULL,
+    CONSTRAINT menu_harga_check CHECK ((harga > (0)::numeric))
+);
+DROP TABLE public.menu;
+publicheaprRickyfalse�125916589menu_id_seqSEQUENCE�ALTER TABLE public.menu ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.menu_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+publicRickyfalse222�125916612minumanTABLEjCREATE TABLE public.minuman (
+    minuman_id integer NOT NULL,
+    suhu character varying(10) NOT NULL
+);
+DROP TABLE public.minuman;
+publicheaprRickyfalse�125916674
+pembayaranTABLE�CREATE TABLE public.pembayaran (
+    id integer NOT NULL,
+    pesanan_id integer NOT NULL,
+    metode character varying(20) NOT NULL,
+    jumlah_bayar numeric(12,0) NOT NULL,
+    kembalian numeric(12,0) DEFAULT 0 NOT NULL
+);
+DROP TABLE public.pembayaran;
+publicheaprRickyfalse�125916673pembayaran_id_seqSEQUENCE�ALTER TABLE public.pembayaran ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.pembayaran_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+publicRickyfalse230�125916625pesananTABLECREATE TABLE public.pesanan (
+    id integer NOT NULL,
+    no_struk character varying(20) NOT NULL,
+    sales_no character varying(30) NOT NULL,
+    nama_toko character varying(50) NOT NULL,
+    tanggal timestamp without time zone NOT NULL,
+    kasir_id integer NOT NULL,
+    nama_pelanggan character varying(50) NOT NULL,
+    no_meja integer NOT NULL,
+    tipe_pesanan character varying(10) NOT NULL,
+    metode_bayar character varying(20) NOT NULL,
+    jumlah_bayar numeric(12,0) NOT NULL,
+    kembalian numeric(12,0) DEFAULT 0 NOT NULL
+);
+DROP TABLE public.pesanan;
+publicheaprRickyfalse�125916651pesanan_detailTABLE(CREATE TABLE public.pesanan_detail (
+    id integer NOT NULL,
+    pesanan_id integer NOT NULL,
+    menu_id integer NOT NULL,
+    nama character varying(50) NOT NULL,
+    harga numeric(12,0) NOT NULL,
+    jumlah integer NOT NULL,
+    CONSTRAINT pesanan_detail_jumlah_check CHECK ((jumlah > 0))
+);
+"DROP TABLE public.pesanan_detail;
+publicheaprRickyfalse�125916650pesanan_detail_id_seqSEQUENCE�ALTER TABLE public.pesanan_detail ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.pesanan_detail_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+publicRickyfalse228�125916624pesanan_id_seqSEQUENCE�ALTER TABLE public.pesanan ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.pesanan_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+publicRickyfalse226�016578kasir
+TABLE DATA=COPY public.kasir (id, nama, username, password) FROM stdin;
+publicRickyfalse220i5�016600makanan
+TABLE DATA4COPY public.makanan (makanan_id, jenis) FROM stdin;
+publicRickyfalse223N6�016590menu
+TABLE DATA9COPY public.menu (id, nama, harga, kategori) FROM stdin;
+publicRickyfalse222�6�016612minuman
+TABLE DATA3COPY public.minuman (minuman_id, suhu) FROM stdin;
+publicRickyfalse224�7�016674
+pembayaran
+TABLE DATAUCOPY public.pembayaran (id, pesanan_id, metode, jumlah_bayar, kembalian) FROM stdin;
+publicRickyfalse230�7�016625pesanan
+TABLE DATA�COPY public.pesanan (id, no_struk, sales_no, nama_toko, tanggal, kasir_id, nama_pelanggan, no_meja, tipe_pesanan, metode_bayar, jumlah_bayar, kembalian) FROM stdin;
+publicRickyfalse226?8�016651pesanan_detail
+TABLE DATAVCOPY public.pesanan_detail (id, pesanan_id, menu_id, nama, harga, jumlah) FROM stdin;
+publicRickyfalse228�9�00kasir_id_seqSEQUENCE SET:SELECT pg_catalog.setval('public.kasir_id_seq', 3, true);
+publicRickyfalse219�00menu_id_seqSEQUENCE SET:SELECT pg_catalog.setval('public.menu_id_seq', 16, true);
+publicRickyfalse221�00pembayaran_id_seqSEQUENCE SET?SELECT pg_catalog.setval('public.pembayaran_id_seq', 7, true);
+publicRickyfalse229�00pesanan_detail_id_seqSEQUENCE SETDSELECT pg_catalog.setval('public.pesanan_detail_id_seq', 16, true);
+publicRickyfalse227�00pesanan_id_seqSEQUENCE SET=SELECT pg_catalog.setval('public.pesanan_id_seq', 10, true);
+publicRickyfalse225260616586kasir kasir_pkey
+CONSTRAINTNALTER TABLE ONLY public.kasir
+    ADD CONSTRAINT kasir_pkey PRIMARY KEY (id);
+:ALTER TABLE ONLY public.kasir DROP CONSTRAINT kasir_pkey;
+publicRickyfalse220260616588kasir kasir_username_key
+CONSTRAINTWALTER TABLE ONLY public.kasir
+    ADD CONSTRAINT kasir_username_key UNIQUE (username);
+BALTER TABLE ONLY public.kasir DROP CONSTRAINT kasir_username_key;
+publicRickyfalse220260616606makanan makanan_pkey
+CONSTRAINTZALTER TABLE ONLY public.makanan
+    ADD CONSTRAINT makanan_pkey PRIMARY KEY (makanan_id);
+>ALTER TABLE ONLY public.makanan DROP CONSTRAINT makanan_pkey;
+publicRickyfalse223260616599menu menu_pkey
+CONSTRAINTLALTER TABLE ONLY public.menu
+    ADD CONSTRAINT menu_pkey PRIMARY KEY (id);
+8ALTER TABLE ONLY public.menu DROP CONSTRAINT menu_pkey;
+publicRickyfalse222260616618minuman minuman_pkey
+CONSTRAINTZALTER TABLE ONLY public.minuman
+    ADD CONSTRAINT minuman_pkey PRIMARY KEY (minuman_id);
+>ALTER TABLE ONLY public.minuman DROP CONSTRAINT minuman_pkey;
+publicRickyfalse224"260616686$pembayaran pembayaran_pesanan_id_key
+CONSTRAINTeALTER TABLE ONLY public.pembayaran
+    ADD CONSTRAINT pembayaran_pesanan_id_key UNIQUE (pesanan_id);
+NALTER TABLE ONLY public.pembayaran DROP CONSTRAINT pembayaran_pesanan_id_key;
+publicRickyfalse230$260616684pembayaran pembayaran_pkey
+CONSTRAINTXALTER TABLE ONLY public.pembayaran
+    ADD CONSTRAINT pembayaran_pkey PRIMARY KEY (id);
+DALTER TABLE ONLY public.pembayaran DROP CONSTRAINT pembayaran_pkey;
+publicRickyfalse230 260616662"pesanan_detail pesanan_detail_pkey
+CONSTRAINT`ALTER TABLE ONLY public.pesanan_detail
+    ADD CONSTRAINT pesanan_detail_pkey PRIMARY KEY (id);
+LALTER TABLE ONLY public.pesanan_detail DROP CONSTRAINT pesanan_detail_pkey;
+publicRickyfalse228260616644pesanan pesanan_no_struk_key
+CONSTRAINT[ALTER TABLE ONLY public.pesanan
+    ADD CONSTRAINT pesanan_no_struk_key UNIQUE (no_struk);
+FALTER TABLE ONLY public.pesanan DROP CONSTRAINT pesanan_no_struk_key;
+publicRickyfalse226260616642pesanan pesanan_pkey
+CONSTRAINTRALTER TABLE ONLY public.pesanan
+    ADD CONSTRAINT pesanan_pkey PRIMARY KEY (id);
+>ALTER TABLE ONLY public.pesanan DROP CONSTRAINT pesanan_pkey;
+publicRickyfalse226%260616607makanan makanan_makanan_id_fkeyFK CONSTRAINT�ALTER TABLE ONLY public.makanan
+    ADD CONSTRAINT makanan_makanan_id_fkey FOREIGN KEY (makanan_id) REFERENCES public.menu(id) ON DELETE CASCADE;
+IALTER TABLE ONLY public.makanan DROP CONSTRAINT makanan_makanan_id_fkey;
+publicRickyfalse4886223222&260616619minuman minuman_minuman_id_fkeyFK CONSTRAINT�ALTER TABLE ONLY public.minuman
+    ADD CONSTRAINT minuman_minuman_id_fkey FOREIGN KEY (minuman_id) REFERENCES public.menu(id) ON DELETE CASCADE;
+IALTER TABLE ONLY public.minuman DROP CONSTRAINT minuman_minuman_id_fkey;
+publicRickyfalse4886222224*260616687%pembayaran pembayaran_pesanan_id_fkeyFK CONSTRAINT�ALTER TABLE ONLY public.pembayaran
+    ADD CONSTRAINT pembayaran_pesanan_id_fkey FOREIGN KEY (pesanan_id) REFERENCES public.pesanan(id) ON DELETE CASCADE;
+OALTER TABLE ONLY public.pembayaran DROP CONSTRAINT pembayaran_pesanan_id_fkey;
+publicRickyfalse2302264894(260616668*pesanan_detail pesanan_detail_menu_id_fkeyFK CONSTRAINT�ALTER TABLE ONLY public.pesanan_detail
+    ADD CONSTRAINT pesanan_detail_menu_id_fkey FOREIGN KEY (menu_id) REFERENCES public.menu(id);
+TALTER TABLE ONLY public.pesanan_detail DROP CONSTRAINT pesanan_detail_menu_id_fkey;
+publicRickyfalse2222284886)260616663-pesanan_detail pesanan_detail_pesanan_id_fkeyFK CONSTRAINT�ALTER TABLE ONLY public.pesanan_detail
+    ADD CONSTRAINT pesanan_detail_pesanan_id_fkey FOREIGN KEY (pesanan_id) REFERENCES public.pesanan(id) ON DELETE CASCADE;
+WALTER TABLE ONLY public.pesanan_detail DROP CONSTRAINT pesanan_detail_pesanan_id_fkey;
+publicRickyfalse2264894228'260616645pesanan pesanan_kasir_id_fkeyFK CONSTRAINT}ALTER TABLE ONLY public.pesanan
+    ADD CONSTRAINT pesanan_kasir_id_fkey FOREIGN KEY (kasir_id) REFERENCES public.kasir(id);
+GALTER TABLE ONLY public.pesanan DROP CONSTRAINT pesanan_kasir_id_fkey;
+publicRickyfalse2204882226��x�e̱r�0��9y�	*�ր4jQ�J�^�z��P�������������_�>|9WB$�
+8D8�8��Kf��+I�N��qk5OP���i�D�gѱ��h���U{]@������6Z[�F�z,Jn�s(������=�te9?͂]���)�p������M�[;s� F�xm���`��mp���l��yF��Y��!?����R$�-x�3��K,��2�P�����\�&`
+B�q恤��<c��=...����x�]Q�n�0</_�_�RzL�ڔ(�r�e%,Xa����š�fy���p�����R��:|��Bf�RPRKB����f;j'�~pĐ�sV��x�-����Jv�X|��B|�,`��e�F�Vp��Y㮷:��<<���I=s��+I8�Vc�����)�Ax�u�^��[|�R��`�����pl�Es:������-�HQ�=n�a�8�������F�i��%����A>6I�|����.x���t��K���24�H�K,沀��å��,c�"CS�P��?�\x�]�1�0��yJ�$�#�.H@���;��X�x���sm�&�`�Hh�6Ue��2%���rds����_�0b?�	)�4��ֱx���,b��Wx�}��J�@���S�fvgvv�i�X���ॠؔւ��o�&=#��|;�?�fi�z"k��龐Fq�cB��q�+�����B7<#�Y['���$d��yD0�W��^�|qSo�z4n��oM�F��2�I��D�R0 1X�^Z��6��������FƠ��bT��j,�:�To�3�M�M�>�~l��A8*�i�%�/�d���^}�m�Ǥ��9XƢ�#���/�wbʑd��o�s�~��Mu�(���	��u�UƱ�C�r����i�d���ww�&b��,L} ���Q%b��?!jA>Q̋�.��u�ϟX��cD�\c�Xɴ-��x����j�0ϟ�BO���9�$��I)%�B/��-�]Q��YW�=]3�����9t�܅8L��4��&D���o4y�=���zyH�*;;5>��w�b���F<�ZL����O��[y�Q�Ċ���m� �)ʳ��j�lqm����:����U�<�rű������M^��p�X�l��U�p+�`�Ols�\!�^�+#�VB�y�j9
